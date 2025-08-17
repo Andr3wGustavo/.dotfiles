@@ -1,0 +1,41 @@
+/* ~/.config/wofi/style.css - VERSÃO ENXUTA */
+
+/* --- Janela Principal --- */
+window {
+    background-color: rgba(20, 20, 20, 0.85);
+    border: 2px solid #00b300;
+    border-radius: 15px;
+}
+
+/* --- Caixa de Busca --- */
+#input {
+    background-color: rgba(30, 30, 30, 0.9);
+    border: 1px solid #00b300;
+    border-radius: 10px;
+    padding: 8px;           /* ANTES: 10px */
+    color: #ffffff;
+    margin: 10px;           /* ANTES: 15px */
+}
+
+/* --- Lista de Resultados --- */
+#scroll {
+    margin: 0px 10px 10px 10px; /* ANTES: 0px 15px 15px 15px */
+}
+
+/* --- Item da Lista (não selecionado) --- */
+#entry {
+    padding: 6px;           /* ANTES: 10px */
+    border-radius: 8px;     /* ANTES: 10px */
+    color: #ffffff;
+}
+
+/* --- Ícone dentro do item da lista --- */
+#entry image {
+    size: 24px;             /* << A MÁGICA DO ÍCONE ACONTECE AQUI */
+}
+
+/* --- Item da Lista (quando o mouse passa por cima ou selecionado) --- */
+#entry:selected {
+    background-color: #00b300;
+    color: #000000;
+}

@@ -1,0 +1,13 @@
+# ~/.config/wofi/config
+
+# Modo de operação (drun é para aplicativos)
+mode=drun
+
+# Permite digitar para buscar
+allow_images=true
+
+# Aponta para o nosso arquivo de estilo
+style=style.css
+
+# Mostra no monitor que está com o mouse
+monitor_focused=true
