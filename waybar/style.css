@@ -1,0 +1,73 @@
+/* --- Reset e Configuração Global --- */
+* {
+    border: none;
+    border-radius: 0;
+    /* DIRETIVA: Fonte mais robusta e compatível */
+    font-family: "Hack Nerd Font", monospace;
+    font-weight: bold;
+    /* DIRETIVA: Tamanho da fonte aumentado */
+    font-size: 14px;
+    min-height: 0;
+}
+
+/* --- A Barra Principal (O HUD) --- */
+window#waybar {
+    /* DIRETIVA: Transparência aumentada */
+    background: rgba(10, 10, 10, 0.3);
+    color: #00b300;
+}
+
+/* --- Tooltips (Informação sob Demanda) --- */
+tooltip {
+    background: #111;
+    border: 1px solid #00ff00;
+}
+tooltip label {
+    color: #00ff00;
+}
+
+/* --- Estilo Geral dos Módulos --- */
+#workspaces,
+#clock,
+#battery,
+#pulseaudio,
+#network,
+#cpu,
+#memory,
+#temperature,
+#tray,
+#custom-arch,
+#window,
+#custom-updates {
+    background: transparent;
+    padding: 0 6px;
+    margin: 0 2px;
+}
+
+/* --- Estilos Específicos e de Estado --- */
+
+#workspaces button {
+    padding: 0 3px;
+    color: #339933;
+}
+#workspaces button.active {
+    color: #00ff00;
+}
+#workspaces button:hover {
+    background: #00ff00;
+    color: black;
+}
+
+#custom-updates {
+    color: #ffaa00;
+}
+
+#network.disconnected,
+#battery.critical,
+#temperature.critical {
+    color: #ff0000;
+}
+
+#battery.charging {
+    color: #88ff88;
+}

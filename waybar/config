@@ -1,0 +1,97 @@
+{
+    // DIRETIVA: Altura da barra alterada para 20px
+    "layer": "top",
+    "position": "top",
+    "height": 25,
+    "spacing": 2,
+
+    "modules-left": [
+        "custom/arch",
+        "hyprland/workspaces",
+        "hyprland/window"
+    ],
+    "modules-center": [
+        "clock"
+    ],
+    "modules-right": [
+        // DIRETIVA: Módulo de updates reintegrado
+        "custom/updates",
+        "pulseaudio",
+        "network",
+        "cpu",
+        "memory",
+        "temperature",
+        "battery",
+        "tray"
+    ],
+
+    // --- Módulos Reconfigurados ---
+
+    "custom/arch": {
+        "format": "  ",
+        "tooltip": false
+    },
+    "hyprland/workspaces": {
+        "format": "{icon}",
+        "on-click": "activate",
+        "format-icons": {
+            "default": "○",
+            "active": "●"
+        }
+    },
+    "hyprland/window": {
+        "format": " › {}",
+        "max-length": 35
+    },
+    "clock": {
+        // DIRETIVA: Ícone de relógio removido
+        "format": "{:%H:%M}",
+        "tooltip-format": "<big>{:%A, %d de %B de %Y}</big>\n<tt><small>{calendar}</small></tt>"
+    },
+    // DIRETIVA: Configuração do módulo de updates
+    "custom/updates": {
+        // DIRETIVA: Ícone adicionado ao módulo de updates
+        "exec": "UPDATES=$(checkupdates | wc -l); if [ \"$UPDATES\" -gt 0 ]; then echo \" $UPDATES\"; fi",
+        "interval": 3600, // Verifica a cada hora
+        "on-click": "alacritty -e sudo pacman -Syu",
+        "tooltip": true
+    },
+    "pulseaudio": {
+        "format": "{volume}% {icon}",
+        "format-muted": "MUTE ",
+        "format-icons": {
+            "default": ["", ""]
+        }
+    },
+    "network": {
+        "format-wifi": "{signalStrength}% ",
+        "format-ethernet": "",
+        "format-disconnected": ""
+    },
+    "cpu": {
+        "format": "{usage}% "
+    },
+    "memory": {
+        // DIRETIVA: Ícone da RAM alterado
+        "format": "{}% "
+    },
+    "temperature": {
+        "hwmon-path": "/sys/class/hwmon/hwmon3/temp1_input",
+        "critical-threshold": 85,
+        "format": "{temperatureC}°C "
+    },
+    "battery": {
+        "states": {
+            "warning": 30,
+            "critical": 15
+        },
+        "format": "{capacity}% {icon}",
+        "format-charging": "{capacity}% ",
+        "format-plugged": "{capacity}% ",
+        "format-icons": ["", "", "", "", ""]
+    },
+    "tray": {
+        "icon-size": 14,
+        "spacing": 5
+    }
+}
