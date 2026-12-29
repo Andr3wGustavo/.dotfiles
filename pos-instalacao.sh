@@ -70,6 +70,31 @@ sudo pacman -S --needed --noconfirm \
   noto-fonts noto-fonts-emoji ttf-jetbrains-mono-nerd stow pacman-contrib
 sudo systemctl enable --now paccache.timer   # limpa o cache de pacotes toda semana
 
+# 5) Dotfiles ------------------------------------------------------------
+if [[ -n "$DOTFILES_REPO" ]]; then
+  if [[ ! -d "$DOTFILES_DIR/.git" ]]; then
+    info "Clonando dotfiles"
+    git clone "$DOTFILES_REPO" "$DOTFILES_DIR"
+  else
+    info "Dotfiles já clonados, atualizando"
+    git -C "$DOTFILES_DIR" pull --ff-only
+  fi
+  for pkg in "${STOW_PACKAGES[@]}"; do
+    [[ -d "$DOTFILES_DIR/$pkg" ]] || { aviso "Pasta $pkg não existe no repo, pulando"; continue; }
+    alvo="$HOME/.config/$pkg"
+    if [[ -e "$alvo" && ! -L "$alvo" ]]; then
+      if confirmar "Já existe $alvo. Mover para $alvo.bak e aplicar o do repo?"; then
+        mv "$alvo" "$alvo.bak.$(date +%s)"
+      else
+        continue
+      fi
+    fi
+    stow -d "$DOTFILES_DIR" -t "$HOME" "$pkg"
+  done
+else
+  aviso "DOTFILES_REPO vazio: pulei os dotfiles. Preencha no topo do script."
+fi
+
 # 4) Seus aplicativos ----------------------------------------------------
 info "Aplicativos dos repositórios oficiais"
 sudo pacman -S --needed --noconfirm \
@@ -104,31 +129,6 @@ if [[ "$INSTALAR_FLATPAK" == "s" ]]; then
   if confirmar "Instalar a loja gráfica GNOME Software (instala apps do Flathub com cliques)?"; then
     sudo pacman -S --needed --noconfirm gnome-software
   fi
-fi
-
-# 5) Dotfiles ------------------------------------------------------------
-if [[ -n "$DOTFILES_REPO" ]]; then
-  if [[ ! -d "$DOTFILES_DIR/.git" ]]; then
-    info "Clonando dotfiles"
-    git clone "$DOTFILES_REPO" "$DOTFILES_DIR"
-  else
-    info "Dotfiles já clonados, atualizando"
-    git -C "$DOTFILES_DIR" pull --ff-only
-  fi
-  for pkg in "${STOW_PACKAGES[@]}"; do
-    [[ -d "$DOTFILES_DIR/$pkg" ]] || { aviso "Pasta $pkg não existe no repo, pulando"; continue; }
-    alvo="$HOME/.config/$pkg"
-    if [[ -e "$alvo" && ! -L "$alvo" ]]; then
-      if confirmar "Já existe $alvo. Mover para $alvo.bak e aplicar o do repo?"; then
-        mv "$alvo" "$alvo.bak.$(date +%s)"
-      else
-        continue
-      fi
-    fi
-    stow -d "$DOTFILES_DIR" -t "$HOME" "$pkg"
-  done
-else
-  aviso "DOTFILES_REPO vazio: pulei os dotfiles. Preencha no topo do script."
 fi
 
 # 6) Desenvolvimento -----------------------------------------------------
