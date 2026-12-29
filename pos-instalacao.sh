@@ -38,7 +38,7 @@ sudo pacman -Syu --noconfirm
 
 # 2) Base para compilar e o AUR helper yay ------------------------------
 info "Instalando git e base-devel"
-sudo pacman -S --needed --noconfirm git base-devel
+sudo pacman -S --needed --noconfirm git base-devel less
 
 USAR_AUR="n"
 aviso "O AUR é mantido por qualquer pessoa. Em 2026, mais de 1.500 pacotes do AUR foram sequestrados com malware."
