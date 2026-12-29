@@ -32,6 +32,10 @@ if [[ $EUID -eq 0 ]]; then
   echo "Rode como seu usuário comum (com sudo), não como root."; exit 1
 fi
 
+# Pede a senha do sudo uma vez e mantém válida até o script acabar
+sudo -v
+while true; do sudo -n true; sleep 50; kill -0 "$$" || exit; done 2>/dev/null &
+
 # 1) Sistema atualizado ------------------------------------------------
 info "Atualizando o sistema"
 sudo pacman -Syu --noconfirm
